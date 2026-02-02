@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SDK Protector | Monetag Integration</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #334155;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 100%;
+            width: 100%;
+            padding: 0;
+        }
+        
+        /* Header */
+        header {
+            background-color: white;
+            padding: 20px 24px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+        }
+        
+        .logo-text h1 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1e293b;
+            line-height: 1.2;
+        }
+        
+        .logo-text p {
+            font-size: 12px;
+            color: #64748b;
+        }
+        
+        .mobile-menu-btn {
+            background: none;
+            border: none;
+            font-size: 20px;
+            color: #64748b;
+            cursor: pointer;
+            padding: 8px;
+        }
+        
+        /* Main Content */
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+        
+        .page-title {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+        
+        .page-title h2 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 8px;
+        }
+        
+        .page-title p {
+            color: #64748b;
+            font-size: 16px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* SDK Import Section */
+        .sdk-section {
+            background-color: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            margin-bottom: 32px;
+        }
+        
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .section-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #10b981, #059669);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 22px;
+        }
+        
+        .section-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #1e293b;
+        }
+        
+        .section-subtitle {
+            color: #64748b;
+            font-size: 14px;
+            margin-top: 4px;
+        }
+        
+        .sdk-import-box {
+            border: 2px dashed #cbd5e1;
+            border-radius: 12px;
+            padding: 32px 24px;
+            text-align: center;
+            background-color: #f8fafc;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+        }
+        
+        .sdk-import-box:hover {
+            border-color: #3b82f6;
+            background-color: #f0f9ff;
+        }
+        
+        .sdk-import-box.active {
+            border-color: #10b981;
+            background-color: #f0fdf4;
+        }
+        
+        .import-icon {
+            width: 64px;
+            height: 64px;
+            background-color: #e2e8f0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            color: #64748b;
+            font-size: 28px;
+        }
+        
+        .sdk-import-box.active .import-icon {
+            background-color: #d1fae5;
+            color: #10b981;
+        }
+        
+        .import-text h4 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 8px;
+        }
+        
+        .import-text p {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        
+        .paste-btn {
+            background-color: #3b82f6;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+        
+        .paste-btn:hover {
+            background-color: #2563eb;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+        
+        .paste-btn:active {
+            transform: translateY(0);
+        }
+        
+        .sdk-display {
+            background-color: #f1f5f9;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+            max-height: 200px;
+            overflow-y: auto;
+            display: none;
+        }
+        
+        .sdk-display.active {
+            display: block;
+        }
+        
+        .sdk-display pre {
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            color: #475569;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+        
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-top: 32px;
+        }
+        
+        @media (min-width: 768px) {
+            .action-buttons {
+                flex-direction: row;
+            }
+        }
+        
+        .action-btn {
+            flex: 1;
+            padding: 18px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: all 0.3s;
+            text-decoration: none;
+            border: none;
+        }
+        
+        .protect-btn {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+        }
+        
+        .protect-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.3);
+        }
+        
+        .telegram-btn {
+            background: linear-gradient(135deg, #08c, #0a96e8);
+            color: white;
+        }
+        
+        .telegram-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(8, 136, 204, 0.3);
+        }
+        
+        .action-btn i {
+            font-size: 20px;
+        }
+        
+        /* Instructions */
+        .instructions {
+            background-color: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            margin-top: 32px;
+        }
+        
+        .instructions h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .instructions h3 i {
+            color: #3b82f6;
+        }
+        
+        .steps {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        @media (min-width: 768px) {
+            .steps {
+                flex-direction: row;
+            }
+        }
+        
+        .step {
+            flex: 1;
+            padding: 20px;
+            background-color: #f8fafc;
+            border-radius: 12px;
+            border-left: 4px solid #3b82f6;
+        }
+        
+        .step-number {
+            display: inline-block;
+            width: 28px;
+            height: 28px;
+            background-color: #3b82f6;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 28px;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+        
+        .step h4 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 8px;
+        }
+        
+        .step p {
+            font-size: 14px;
+            color: #64748b;
+        }
+        
+        /* Popup */
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+            padding: 20px;
+        }
+        
+        .popup-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .popup {
+            background-color: white;
+            border-radius: 16px;
+            padding: 30px;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transform: translateY(20px);
+            transition: transform 0.3s;
+        }
+        
+        .popup-overlay.active .popup {
+            transform: translateY(0);
+        }
+        
+        .popup-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background-color: #d1fae5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: #10b981;
+            font-size: 30px;
+        }
+        
+        .popup h2 {
+            color: #1e293b;
+            margin-bottom: 12px;
+            font-size: 22px;
+        }
+        
+        .popup p {
+            color: #64748b;
+            margin-bottom: 24px;
+            font-size: 15px;
+        }
+        
+        .popup-btn {
+            background-color: #3b82f6;
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+        
+        .popup-btn:hover {
+            background-color: #2563eb;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: white;
+            padding: 24px;
+            margin-top: 48px;
+            border-top: 1px solid #e2e8f0;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+            color: #64748b;
+            font-size: 14px;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-top: 16px;
+            flex-wrap: wrap;
+        }
+        
+        .footer-links a {
+            color: #64748b;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: #3b82f6;
+        }
+        
+        /* Loading State */
+        .loading {
+            pointer-events: none;
+            opacity: 0.8;
+        }
+        
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 280px;
+            height: 100%;
+            background-color: white;
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            transition: right 0.3s;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .mobile-menu.active {
+            right: 0;
+        }
+        
+        .menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+        
+        .menu-close {
+            background: none;
+            border: none;
+            font-size: 22px;
+            color: #64748b;
+            cursor: pointer;
+        }
+        
+        .mobile-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        
+        .mobile-nav a {
+            color: #334155;
+            text-decoration: none;
+            padding: 12px 16px;
+            border-radius: 8px;
+            transition: background-color 0.3s;
+        }
+        
+        .mobile-nav a:hover {
+            background-color: #f1f5f9;
+        }
+        
+        .menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+        }
+        
+        .menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>SDK Protector</h1>
+                        <p>Monetag Integration Tool</p>
+                    </div>
+                </div>
+                
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </header>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="page-title">
+                <h2>Import & Protect Your SDK</h2>
+                <p>Paste your SDK code below, protect it with Monetag integration, and manage via Telegram bot</p>
+            </div>
+            
+            <!-- SDK Import Section -->
+            <section class="sdk-section">
+                <div class="section-header">
+                    <div class="section-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <div>
+                        <h3 class="section-title">SDK Import Box</h3>
+                        <p class="section-subtitle">Paste your SDK code below to import and protect it</p>
+                    </div>
+                </div>
+                
+                <div class="sdk-import-box" id="sdkImportBox">
+                    <div class="import-icon">
+                        <i class="fas fa-paste"></i>
+                    </div>
+                    <div class="import-text">
+                        <h4>Paste SDK Code Here</h4>
+                        <p>Click the button below to paste your SDK code from clipboard or type it directly</p>
+                        <button class="paste-btn" id="pasteBtn">
+                            <i class="fas fa-paste"></i> Paste SDK Code
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="sdk-display" id="sdkDisplay">
+                    <pre id="sdkCode"></pre>
+                </div>
+            </section>
+            
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button class="action-btn protect-btn" id="protectBtn">
+                    <i class="fas fa-shield-alt"></i> Protect with Monetag
+                </button>
+                
+                <a href="https://t.me/sdkprotector_bot" target="_blank" class="action-btn telegram-btn">
+                    <i class="fab fa-telegram"></i> Open Telegram Bot
+                </a>
+            </div>
+            
+            <!-- Instructions -->
+            <section class="instructions">
+                <h3><i class="fas fa-info-circle"></i> How to Use</h3>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <h4>Import SDK Code</h4>
+                        <p>Copy your SDK code and paste it into the import box above using the paste button or by typing directly.</p>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <h4>Protect with Monetag</h4>
+                        <p>Click the "Protect with Monetag" button to secure your SDK with advanced encryption and integration.</p>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <h4>Manage via Telegram</h4>
+                        <p>Use our Telegram bot to manage your protected SDK, get updates, and access additional features.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <!-- Footer -->
+        <footer>
+            <div class="footer-content">
+                <p> H4X0R SDK Protector &; 2023. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Contact Support</a>
+                    <a href="#">API Documentation</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+    
+    <!-- Success Popup -->
+    <div class="popup-overlay" id="popupOverlay">
+        <div class="popup">
+            <div class="popup-icon">
+                <i class="fas fa-check"></i>
+            </div>
+            <h2>SDK Protected Successfully!</h2>
+            <p>Your SDK code has been encrypted and integrated with Monetag. You can now manage it through the Telegram bot.</p>
+            <button class="popup-btn" id="closePopup">Continue</button>
+        </div>
+    </div>
+    
+    <!-- Mobile Menu -->
+    <div class="menu-overlay" id="menuOverlay"></div>
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="menu-header">
+            <h3>Menu</h3>
+            <button class="menu-close" id="menuClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <nav class="mobile-nav">
+            <a href="#"><i class="fas fa-home"></i> Home</a>
+            <a href="#"><i class="fas fa-shield-alt"></i> SDK Protection</a>
+            <a href="#"><i class="fab fa-telegram"></i> Telegram Bot</a>
+            <a href="#"><i class="fas fa-file-code"></i> Documentation</a>
+            <a href="#"><i class="fas fa-question-circle"></i> Help & Support</a>
+            <a href="#"><i class="fas fa-cog"></i> Settings</a>
+        </nav>
+    </div>
+
+    <script>
+        // DOM Elements
+        const sdkImportBox = document.getElementById('sdkImportBox');
+        const pasteBtn = document.getElementById('pasteBtn');
+        const sdkDisplay = document.getElementById('sdkDisplay');
+        const sdkCode = document.getElementById('sdkCode');
+        const protectBtn = document.getElementById('protectBtn');
+        const popupOverlay = document.getElementById('popupOverlay');
+        const closePopup = document.getElementById('closePopup');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuOverlay = document.getElementById('menuOverlay');
+        const menuClose = document.getElementById('menuClose');
+        
+        // Sample SDK code for demonstration
+        const sampleSDKCode = `// H4X0R Monetag SDK Integration v2.5
+Pest Your SDK 
+  init: function(config) {
+    console.log("Monetag SDK Initializing...");
+    // SDK initialization logic
+    this.apiKey = config.apiKey || this.apiKey;
+    return this;
+  },
+  
+  protect: function(data) {
+    console.log("Protecting data with Monetag...");
+    // Encryption and protection logic
+    const encrypted = this.encrypt(data);
+    return encrypted;
+  },
+  
+  encrypt: function(data) {
+    // Advanced encryption implementation
+    return "encrypted_" + btoa(data);
+  }
+};
+
+// Export SDK for use
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = monetagSDK;
+} else {
+  window.monetagSDK = monetagSDK;
+}`;
+        
+        // Initialize with sample SDK code in display
+        sdkCode.textContent = "// Click 'Paste SDK Code' button to import your SDK";
+        
+        // Paste functionality
+        pasteBtn.addEventListener('click', async () => {
+            try {
+                // Try to read from clipboard
+                const clipboardText = await navigator.clipboard.readText();
+                
+                // If clipboard has text, use it
+                if (clipboardText && clipboardText.trim() !== '') {
+                    sdkCode.textContent = clipboardText;
+                } else {
+                    // Otherwise use sample code
+                    sdkCode.textContent = sampleSDKCode;
+                }
+                
+                // Update UI
+                sdkImportBox.classList.add('active');
+                sdkDisplay.classList.add('active');
+                
+                // Show notification
+                showNotification("SDK code imported successfully!");
+                
+            } catch (err) {
+                // If clipboard API fails or user denies permission
+                // Use sample SDK code
+                sdkCode.textContent = sampleSDKCode;
+                sdkImportBox.classList.add('active');
+                sdkDisplay.classList.add('active');
+                
+                // Show notification
+                showNotification("Sample SDK code loaded. Paste your own code to replace it.");
+            }
+            
+            // Scroll to display
+            sdkDisplay.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+        
+        // Protect button functionality
+        protectBtn.addEventListener('click', function() {
+            // Check if SDK code is present
+            if (!sdkDisplay.classList.contains('active') || sdkCode.textContent.includes("Click 'Paste SDK Code'")) {
+                showNotification("Please import SDK code first!");
+                pasteBtn.focus();
+                return;
+            }
+            
+            // Show loading state
+            protectBtn.innerHTML = '<div class="loading-spinner"></div> Protecting...';
+            protectBtn.classList.add('loading');
+            
+            // Simulate API call to protect SDK
+            setTimeout(() => {
+                // Show success popup
+                popupOverlay.classList.add('active');
+                
+                // Reset button
+                protectBtn.innerHTML = '<i class="fas fa-shield-alt"></i> Protect with Monetag';
+                protectBtn.classList.remove('loading');
+                
+                // Show notification
+                showNotification("SDK protected with Monetag integration!");
+            }, 2000);
+        });
+        
+        // Close popup
+        closePopup.addEventListener('click', function() {
+            popupOverlay.classList.remove('active');
+        });
+        
+        // Close popup when clicking outside
+        popupOverlay.addEventListener('click', function(e) {
+            if (e.target === popupOverlay) {
+                popupOverlay.classList.remove('active');
+            }
+        });
+        
+        // Mobile menu functionality
+        mobileMenuBtn.addEventListener('click', function() {
+            mobileMenu.classList.add('active');
+            menuOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        
+        menuClose.addEventListener('click', function() {
+            closeMobileMenu();
+        });
+        
+        menuOverlay.addEventListener('click', function() {
+            closeMobileMenu();
+        });
+        
+        function closeMobileMenu() {
+            mobileMenu.classList.remove('active');
+            menuOverlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Allow typing directly into SDK display
+        sdkDisplay.addEventListener('click', function() {
+            if (sdkDisplay.classList.contains('active')) {
+                // Make it editable
+                sdkCode.contentEditable = true;
+                sdkCode.focus();
+                
+                // Select all text
+                const range = document.createRange();
+                range.selectNodeContents(sdkCode);
+                const selection = window.getSelection();
+                selection.removeAllRanges();
+                selection.addRange(range);
+                
+                // Update when editing is done
+                sdkCode.addEventListener('blur', function() {
+                    sdkCode.contentEditable = false;
+                    
+                    // If empty, show placeholder
+                    if (sdkCode.textContent.trim() === '') {
+                        sdkCode.textContent = "// Click 'Paste SDK Code' button to import your SDK";
+                        sdkImportBox.classList.remove('active');
+                        sdkDisplay.classList.remove('active');
+                    }
+                });
+            }
+        });
+        
+        // Show notification function
+        function showNotification(message) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: #10b981;
+                color: white;
+                padding: 16px 24px;
+                border-radius: 8px;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+                z-index: 1001;
+                font-weight: 500;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                animation: slideIn 0.3s, fadeOut 0.3s 2.7s;
+                max-width: 320px;
+            `;
+            
+            notification.innerHTML = `
+                <i class="fas fa-check-circle"></i>
+                <span>${message}</span>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.parentNode.removeChild(notification);
+                }
+            }, 3000);
+        }
+        
+        // Add CSS for notification animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            
+            @keyframes fadeOut {
+                from { opacity: 1; }
+                to { opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            // Ctrl+V to paste
+            if (e.ctrlKey && e.key === 'v') {
+                e.preventDefault();
+                pasteBtn.click();
+            }
+            
+            // Ctrl+P to protect
+            if (e.ctrlKey && e.key === 'p') {
+                e.preventDefault();
+                protectBtn.click();
+            }
+            
+            // Escape to close menu or popup
+            if (e.key === 'Escape') {
+                if (mobileMenu.classList.contains('active')) {
+                    closeMobileMenu();
+                }
+                if (popupOverlay.classList.contains('active')) {
+                    popupOverlay.classList.remove('active');
+                }
+            }
+        });
+        
+        // Initialize with a welcome notification
+        setTimeout(() => {
+            showNotification("Welcome to SDK Protector! Paste your SDK code to begin.");
+        }, 1000);
+    </script>
+</body>
+</html>
